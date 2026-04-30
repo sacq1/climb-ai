@@ -1,0 +1,62 @@
+<view class="container">
+  <!-- Banner -->
+  <view class="banner">
+    <view class="banner-content">
+      <text class="banner-title">ClimbAI</text>
+      <text class="banner-subtitle">用科技助力每一次攀登</text>
+      <button class="banner-btn" bindtap="goToCamera">开始分析</button>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="features">
+    <view class="feature-card" bindtap="goToCamera">
+      <text class="feature-icon">📷</text>
+      <text class="feature-name">动作分析</text>
+      <text class="feature-desc">拍照即可分析攀岩技术</text>
+    </view>
+    <view class="feature-card" bindtap="goToHistory">
+      <text class="feature-icon">📊</text>
+      <text class="feature-name">进步追踪</text>
+      <text class="feature-desc">记录每次攀岩数据</text>
+    </view>
+    <view class="feature-card" bindtap="goToKnowledge">
+      <text class="feature-icon">📚</text>
+      <text class="feature-name">技术学习</text>
+      <text class="feature-desc">攀岩技巧与知识</text>
+    </view>
+  </view>
+
+  <!-- 最近分析 -->
+  <view class="recent-section" wx:if="{{recentRecords.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">最近分析</text>
+      <text class="section-more" bindtap="goToHistory">查看全部 ></text>
+    </view>
+    <view class="record-list">
+      <view class="record-item" wx:for="{{recentRecords}}" wx:key="id" bindtap="viewRecord" data-id="{{item.id}}">
+        <view class="record-score">
+          <text class="score-value">{{item.score}}</text>
+          <text class="score-label">分</text>
+        </view>
+        <view class="record-info">
+          <text class="record-date">{{item.date}}</text>
+          <text class="record-problems">{{item.problemCount}} 个问题</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 知识卡片 -->
+  <view class="knowledge-section">
+    <view class="section-header">
+      <text class="section-title">攀岩技巧</text>
+    </view>
+    <scroll-view scroll-x class="knowledge-scroll">
+      <view class="knowledge-card" wx:for="{{knowledgeItems}}" wx:key="id">
+        <text class="knowledge-title">{{item.title}}</text>
+        <text class="knowledge-summary">{{item.summary}}</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

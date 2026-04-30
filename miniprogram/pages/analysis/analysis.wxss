@@ -1,0 +1,171 @@
+.container {
+  min-height: 100vh;
+  background: #0f0f23;
+  padding: 30rpx;
+}
+
+.header {
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.score-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+  gap: 40rpx;
+}
+
+.score-circle {
+  text-align: center;
+}
+
+.score-number {
+  font-size: 100rpx;
+  font-weight: bold;
+  color: #e94560;
+  display: block;
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 28rpx;
+  color: #888;
+  display: block;
+  margin-top: 10rpx;
+}
+
+.grade-badge {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.grade-S { background: linear-gradient(135deg, #ffd700, #ffaa00); }
+.grade-A { background: linear-gradient(135deg, #00cc66, #00aa44); }
+.grade-B { background: linear-gradient(135deg, #3399ff, #2277dd); }
+.grade-C { background: linear-gradient(135deg, #ff9933, #dd7711); }
+.grade-D { background: linear-gradient(135deg, #ff4444, #cc2222); }
+
+.dimensions-card, .problems-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #fff;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+.dim-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.dim-row:last-child {
+  margin-bottom: 0;
+}
+
+.dim-name {
+  width: 120rpx;
+  font-size: 26rpx;
+  color: #ccc;
+}
+
+.dim-bar-bg {
+  flex: 1;
+  height: 16rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8rpx;
+  margin: 0 16rpx;
+  overflow: hidden;
+}
+
+.dim-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e94560, #ff6b6b);
+  border-radius: 8rpx;
+}
+
+.dim-score {
+  width: 60rpx;
+  text-align: right;
+  font-size: 28rpx;
+  color: #e94560;
+  font-weight: bold;
+}
+
+.problem-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.05);
+}
+
+.problem-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.problem-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #e94560;
+  margin-top: 12rpx;
+  margin-right: 16rpx;
+}
+
+.problem-content {
+  flex: 1;
+}
+
+.problem-name {
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.problem-suggestion {
+  font-size: 24rpx;
+  color: #aaa;
+  display: block;
+}
+
+.actions {
+  margin-top: 40rpx;
+}
+
+.btn-delete {
+  background: transparent;
+  color: #ff4444;
+  border: 2rpx solid #ff4444;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+}
+
+.btn-delete::after {
+  border: none;
+}

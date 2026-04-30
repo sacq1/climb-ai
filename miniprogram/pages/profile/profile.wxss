@@ -1,0 +1,118 @@
+.container {
+  min-height: 100vh;
+  background: #0f0f23;
+}
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0 40rpx;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+}
+
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e94560, #c23152);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.avatar-text {
+  font-size: 64rpx;
+  color: white;
+  font-weight: bold;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.level {
+  font-size: 26rpx;
+  color: #e94560;
+  display: block;
+}
+
+.stats {
+  display: flex;
+  padding: 40rpx;
+  gap: 20rpx;
+}
+
+.stat-item {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #e94560;
+  display: block;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #888;
+  display: block;
+  margin-top: 8rpx;
+}
+
+.menu-list {
+  padding: 0 30rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 24rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.menu-name {
+  flex: 1;
+  font-size: 30rpx;
+  color: #fff;
+}
+
+.menu-value {
+  font-size: 26rpx;
+  color: #888;
+  margin-right: 16rpx;
+}
+
+.menu-arrow {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.footer {
+  padding: 60rpx 30rpx;
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 10rpx;
+}

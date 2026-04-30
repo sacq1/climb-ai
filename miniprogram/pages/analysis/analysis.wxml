@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="header">
+    <text class="title">分析详情</text>
+  </view>
+
+  <view class="score-hero">
+    <view class="score-circle">
+      <text class="score-number">{{record.score}}</text>
+      <text class="score-label">总分</text>
+    </view>
+    <view class="grade-badge grade-{{record.grade}}">
+      {{record.grade}}
+    </view>
+  </view>
+
+  <view class="dimensions-card">
+    <text class="card-title">各维度评分</text>
+    <view class="dim-row" wx:for="{{dimensions}}" wx:key="name">
+      <text class="dim-name">{{item.name}}</text>
+      <view class="dim-bar-bg">
+        <view class="dim-bar-fill" style="width: {{item.score}}%"></view>
+      </view>
+      <text class="dim-score">{{item.score}}</text>
+    </view>
+  </view>
+
+  <view class="problems-card" wx:if="{{record.problems.length > 0}}">
+    <text class="card-title">发现的问题</text>
+    <view class="problem-item" wx:for="{{record.problems}}" wx:key="type">
+      <view class="problem-dot"></view>
+      <view class="problem-content">
+        <text class="problem-name">{{item.name}}</text>
+        <text class="problem-suggestion">{{item.suggestion}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="btn-delete" bindtap="deleteRecord">删除记录</button>
+  </view>
+</view>

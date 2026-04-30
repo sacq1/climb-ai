@@ -1,0 +1,100 @@
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <text class="title">攀岩技术分析</text>
+    <text class="subtitle">将全身置于画面中，点击拍照分析</text>
+  </view>
+
+  <!-- 摄像头预览 -->
+  <view class="camera-wrapper">
+    <camera
+      class="camera"
+      device-position="back"
+      flash="auto"
+      binderror="onCameraError"
+      bindinitdone="onCameraReady"
+    >
+      <!-- 骨骼叠加层 -->
+      <cover-view class="overlay" wx:if="{{analyzing}}">
+        <cover-view class="analyzing-text">分析中...</cover-view>
+      </cover-view>
+    </camera>
+
+    <!-- 拍摄指引框 -->
+    <view class="guide-frame" wx:if="{{!analyzing && !result}}">
+      <view class="guide-corner top-left"></view>
+      <view class="guide-corner top-right"></view>
+      <view class="guide-corner bottom-left"></view>
+      <view class="guide-corner bottom-right"></view>
+      <text class="guide-text">将身体置于框内</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="controls" wx:if="{{!result}}">
+    <view class="btn-group">
+      <button class="btn btn-secondary" bindtap="chooseFromAlbum">
+        <text class="btn-icon">📁</text>
+        <text>相册</text>
+      </button>
+      <button class="btn btn-primary" bindtap="takePhoto" disabled="{{analyzing}}">
+        <text class="btn-icon">📷</text>
+        <text>拍照分析</text>
+      </button>
+      <button class="btn btn-secondary" bindtap="toggleMode">
+        <text class="btn-icon">{{isRealtime ? '⏸' : '▶'}}</text>
+        <text>{{isRealtime ? '暂停' : '实时'}}</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 分析结果 -->
+  <view class="result-panel" wx:if="{{result}}">
+    <!-- 总分 -->
+    <view class="score-section">
+      <view class="total-score">
+        <text class="score-number">{{result.analysis.total_score}}</text>
+        <text class="score-label">总分</text>
+      </view>
+      <view class="grade-badge grade-{{result.analysis.total_score >= 90 ? 's' : result.analysis.total_score >= 80 ? 'a' : result.analysis.total_score >= 70 ? 'b' : result.analysis.total_score >= 60 ? 'c' : 'd'}}">
+        {{result.analysis.total_score >= 90 ? 'S' : result.analysis.total_score >= 80 ? 'A' : result.analysis.total_score >= 70 ? 'B' : result.analysis.total_score >= 60 ? 'C' : 'D'}}
+      </view>
+    </view>
+
+    <!-- 各维度分数 -->
+    <view class="dimensions">
+      <view class="dim-item" wx:for="{{dimensions}}" wx:key="key">
+        <text class="dim-name">{{item.name}}</text>
+        <view class="dim-bar">
+          <view class="dim-fill" style="width: {{item.score}}%"></view>
+        </view>
+        <text class="dim-score">{{item.score}}</text>
+      </view>
+    </view>
+
+    <!-- 问题列表 -->
+    <view class="problems-section" wx:if="{{result.analysis.problems.length > 0}}">
+      <text class="section-title">⚠️ 发现的问题</text>
+      <view class="problem-card" wx:for="{{result.analysis.problems}}" wx:key="type">
+        <view class="problem-header">
+          <text class="problem-name">{{item.name}}</text>
+          <text class="problem-severity severity-{{item.severity}}">{{item.severity === 'high' ? '重要' : item.severity === 'medium' ? '一般' : '轻微'}}</text>
+        </view>
+        <text class="problem-desc">{{item.description}}</text>
+        <text class="problem-suggestion">💡 {{item.suggestion}}</text>
+      </view>
+    </view>
+
+    <!-- 骨骼图 -->
+    <view class="skeleton-section" wx:if="{{result.annotated_image}}">
+      <text class="section-title">🦴 骨骼姿态</text>
+      <image class="skeleton-image" src="{{result.annotated_image}}" mode="widthFix" />
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="result-actions">
+      <button class="btn btn-outline" bindtap="saveResult">保存记录</button>
+      <button class="btn btn-primary" bindtap="retake">重新分析</button>
+    </view>
+  </view>
+</view>
